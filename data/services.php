@@ -181,6 +181,13 @@ $projects = [
         'url' => 'https://hnmusiclesson.com',
         'image' => ['src' => unsplash('1471478331149-c72f17e33c73', 900), 'alt' => 'Close-up of hands playing an acoustic guitar'],
     ],
+    [
+        'title' => "Bista's Party Rentals",
+        'description' => 'Chair and table rentals with delivery for weddings and parties across the Pittsburgh area, with a quote request that carries your picks into the form.',
+        'tech' => ['Rental Catalog', 'Quote Requests', 'Local Business'],
+        'url' => 'https://bistaspartyrentals.com',
+        'image' => ['src' => unsplash('1519225421980-715cb0215aed', 900), 'alt' => 'Long banquet table set with flowers, glassware and chairs for an event'],
+    ],
 ];
 
 $serviceImages = [

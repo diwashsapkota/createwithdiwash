@@ -58,7 +58,7 @@ require __DIR__ . '/includes/header.php';
     <dl class="mt-20 grid max-w-md grid-cols-2 gap-6 border-t border-white/15 pt-8 animate-slide-up">
       <div>
         <dt class="order-2 text-sm text-stone-300">Sites in production</dt>
-        <dd class="font-display text-3xl font-semibold text-white md:text-4xl">10</dd>
+        <dd class="font-display text-3xl font-semibold text-white md:text-4xl">11</dd>
       </div>
       <div>
         <dt class="order-2 text-sm text-stone-300">Countries</dt>
