@@ -5,41 +5,41 @@ $year = date('Y');
 ?>
 </main>
 
-<footer class="bg-navy-950 text-stone-300">
+<footer class="border-t border-white/10 bg-navy-950 text-stone-300">
   <div class="mx-auto max-w-7xl px-6 py-16 md:py-20">
-    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
       <div>
         <a href="/" class="font-display text-2xl font-semibold text-white">Create with Diwash<span class="text-amber-400">.</span></a>
         <p class="mt-5 max-w-sm text-sm leading-relaxed text-stone-400">Websites, church software, marketing, translation and training for churches and ministries.</p>
-        <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row">
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
           <a href="/contact/" class="btn-primary px-6 py-3 text-sm">Start a Project</a>
           <?php whatsapp_link('btn-outline-light px-6 py-3 text-sm'); ?>
         </div>
       </div>
 
-      <nav aria-label="Goals">
-        <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-stone-500">Goals</h3>
-        <ul class="text-sm">
-          <?php foreach ($goals as $goal): ?>
-          <li><a href="/services/#<?= $goal['id'] ?>" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400"><?= htmlspecialchars($goal['title'], ENT_QUOTES) ?></a></li>
-          <?php endforeach; ?>
-        </ul>
-      </nav>
+      <div class="grid grid-cols-2 gap-6">
+        <nav aria-label="Goals">
+          <h2 class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-stone-400">Goals</h2>
+          <ul class="text-sm">
+            <?php foreach ($goals as $goal): ?>
+            <li><a href="/services/#<?= $goal['id'] ?>" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400"><?= htmlspecialchars($goal['title'], ENT_QUOTES) ?></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </nav>
 
-      <nav aria-label="Company">
-        <h3 class="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-stone-500">Explore</h3>
-        <ul class="text-sm">
-          <li><a href="/about/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">About</a></li>
-          <li><a href="/services/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">Services</a></li>
-          <li><a href="/portfolio/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">Portfolio</a></li>
-          <li><a href="/contact/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">Contact</a></li>
-        </ul>
-      </nav>
+        <nav aria-label="Explore">
+          <h2 class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-stone-400">Explore</h2>
+          <ul class="text-sm">
+            <li><a href="/about/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">About</a></li>
+            <li><a href="/services/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">Services</a></li>
+            <li><a href="/portfolio/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">Portfolio</a></li>
+            <li><a href="/contact/" class="inline-flex min-h-11 items-center transition-colors hover:text-amber-400">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
 
-    <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-stone-500 sm:flex-row">
-      <p>&copy; <?= $year ?> Create with Diwash. All rights reserved.</p>
-    </div>
+    <p class="mt-14 border-t border-white/10 pt-8 text-sm text-stone-400">&copy; <?= $year ?> Create with Diwash. All rights reserved.</p>
   </div>
 </footer>
 

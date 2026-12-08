@@ -11,56 +11,60 @@ require __DIR__ . '/../includes/header.php';
   <section class="mx-auto max-w-7xl px-6 py-20 md:py-28">
     <div class="reveal">
       <h1 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-stone-900 dark:text-white md:text-5xl">Services</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">Services are grouped by what you want to get done. Open any row to ask about it or chat on WhatsApp. Some rows link to prices.</p>
-      <?php whatsapp_link('btn-outline mt-8 px-7 py-3.5 text-sm'); ?>
+      <p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400"><?= count(all_services($goals)) ?> services in <?= count($goals) ?> groups, sorted by what you want to get done. Ask about any of them here or on WhatsApp. Some have a page with prices.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="btn-dark px-7 py-3.5 text-sm">
+          Ask for a quote
+          <?php icon('arrow-right', 'h-4 w-4'); ?>
+        </a>
+        <?php whatsapp_link('btn-outline px-7 py-3.5 text-sm'); ?>
+      </div>
     </div>
 
-    <nav aria-label="Goals" class="mt-14 hidden gap-8 border-b border-stone-200 dark:border-slate-800 md:flex">
-      <?php foreach ($goals as $goal): ?>
-      <a href="#<?= $goal['id'] ?>" data-tab="<?= $goal['id'] ?>" class="goal-tab -mb-px inline-flex min-h-11 items-center border-b-2 border-transparent px-1 text-sm font-medium text-stone-600 transition-colors hover:text-amber-700 dark:text-stone-400 dark:hover:text-amber-400"><?= htmlspecialchars($goal['title'], ENT_QUOTES) ?></a>
-      <?php endforeach; ?>
-    </nav>
-
-    <div id="svc-search" hidden class="mt-8 max-w-md">
-      <label for="svc-q" class="mb-2 block text-sm font-semibold text-stone-900 dark:text-stone-100">Search services</label>
-      <input type="search" id="svc-q" autocomplete="off" class="field" placeholder="For example: translation, website, AI">
+    <div class="mt-14 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <nav aria-label="Goals" class="hidden flex-wrap gap-2 md:flex">
+        <?php foreach ($goals as $goal): ?>
+        <a href="#<?= $goal['id'] ?>" data-tab="<?= $goal['id'] ?>" class="goal-tab inline-flex min-h-11 items-center gap-2 rounded-full border border-stone-300 px-4 text-sm font-medium text-stone-700 transition-colors hover:border-stone-500 dark:border-slate-700 dark:text-stone-300 dark:hover:border-slate-500"><?= htmlspecialchars($goal['title'], ENT_QUOTES) ?> <span class="tabular-nums text-stone-500 dark:text-stone-400"><?= count($goal['services']) ?></span></a>
+        <?php endforeach; ?>
+      </nav>
+      <div id="svc-search" hidden class="relative w-full lg:w-72 lg:flex-none">
+        <label for="svc-q" class="sr-only">Search services</label>
+        <?php icon('search', 'pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500 dark:text-stone-400'); ?>
+        <input type="search" id="svc-q" autocomplete="off" class="field rounded-full py-2.5 pl-11" placeholder="Search services">
+      </div>
     </div>
     <p id="svc-status" role="status" class="mt-4 min-h-[1.5rem] text-sm text-stone-600 dark:text-stone-400"></p>
 
     <div>
       <?php foreach ($goals as $goal): ?>
-      <section id="<?= $goal['id'] ?>" data-goal class="mt-12 scroll-mt-28">
+      <section id="<?= $goal['id'] ?>" data-goal class="mt-6 scroll-mt-28 border-b border-stone-200 pb-6 dark:border-slate-800 md:mt-8 md:border-0 md:pb-0">
         <h2 class="font-display text-2xl font-semibold tracking-tight text-stone-900 dark:text-white md:text-3xl"><?= htmlspecialchars($goal['title'], ENT_QUOTES) ?></h2>
         <div id="<?= $goal['id'] ?>-body" data-body>
-          <p class="mt-3 max-w-2xl text-stone-600 dark:text-stone-400"><?= htmlspecialchars($goal['line'], ENT_QUOTES) ?></p>
-          <ul class="mt-6 border-y border-stone-200 dark:border-slate-800">
+          <p class="mt-2 max-w-2xl text-stone-600 dark:text-stone-400"><?= htmlspecialchars($goal['line'], ENT_QUOTES) ?></p>
+          <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <?php foreach ($goal['services'] as $s):
               $related = array_values(array_filter(array_map(fn($t) => $projectByTitle[$t] ?? null, $s['projects'] ?? [])));
             ?>
-            <li data-service data-text="<?= htmlspecialchars(strtolower($s['title'] . ' ' . $s['line']), ENT_QUOTES) ?>" class="border-b border-stone-200 last:border-b-0 dark:border-slate-800">
-              <details class="svc">
-                <summary class="flex min-h-11 cursor-pointer items-start gap-4 py-5">
-                  <span class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
-                    <span class="font-display text-lg text-stone-900 dark:text-white"><?= htmlspecialchars($s['title'], ENT_QUOTES) ?><?php if (!empty($s['pilot'])): ?> <span class="ml-2 inline-block rounded-full border border-amber-700 px-2 py-0.5 align-middle font-sans text-xs font-semibold text-amber-800 dark:border-amber-400 dark:text-amber-300">Pilot</span><?php endif; ?></span>
-                    <span class="max-w-xl text-sm leading-relaxed text-stone-600 dark:text-stone-400 sm:text-right"><?= htmlspecialchars($s['line'], ENT_QUOTES) ?></span>
-                  </span>
-                  <?php icon('chevron-down', 'svc-chevron mt-1.5 h-5 w-5 flex-shrink-0 text-stone-500 dark:text-stone-400'); ?>
-                </summary>
-                <div class="pb-6 sm:pb-7">
-                  <?php if ($related): ?>
-                  <p class="text-sm text-stone-600 dark:text-stone-400">Related <?= count($related) > 1 ? 'projects' : 'project' ?>:
-                    <?php foreach ($related as $i => $pr): ?><?= $i ? ', ' : '' ?><a href="<?= htmlspecialchars($pr['url'], ENT_QUOTES) ?>" target="_blank" rel="noopener noreferrer" class="font-semibold text-stone-900 underline underline-offset-4 hover:text-amber-700 dark:text-white dark:hover:text-amber-400"><?= htmlspecialchars($pr['title'], ENT_QUOTES) ?><span class="sr-only"> (opens in a new tab)</span></a><?php endforeach; ?>
-                  </p>
-                  <?php endif; ?>
-                  <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                    <a href="/contact/?service=<?= $s['id'] ?>#contact-form" class="btn-dark px-6 py-3 text-sm">Ask about this</a>
-                    <?php whatsapp_link('btn-outline px-6 py-3 text-sm', $s['title']); ?>
-                    <?php if (!empty($s['page'])): ?>
-                    <a href="/services/<?= $s['page'] ?>/" class="inline-flex min-h-11 items-center text-sm font-semibold text-stone-900 underline underline-offset-4 hover:text-amber-700 dark:text-white dark:hover:text-amber-400">See prices and details</a>
-                    <?php endif; ?>
-                  </div>
+            <li data-service data-text="<?= htmlspecialchars(strtolower($s['title'] . ' ' . $s['line']), ENT_QUOTES) ?>" class="card flex flex-col p-6">
+              <?php if (!empty($s['pilot'])): ?>
+              <span class="mb-3 self-start rounded-full border border-amber-700 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-400 dark:text-amber-300">Pilot</span>
+              <?php endif; ?>
+              <h3 class="font-display text-lg font-semibold leading-snug text-stone-900 dark:text-white"><?= htmlspecialchars($s['title'], ENT_QUOTES) ?></h3>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400"><?= htmlspecialchars($s['line'], ENT_QUOTES) ?></p>
+              <?php if ($related): ?>
+              <p class="mt-3 text-sm text-stone-600 dark:text-stone-400">Used for
+                <?php foreach ($related as $i => $pr): ?><?= $i ? ($i === count($related) - 1 ? ' and ' : ', ') : '' ?><a href="<?= htmlspecialchars($pr['url'], ENT_QUOTES) ?>" target="_blank" rel="noopener noreferrer" class="text-stone-900 underline decoration-stone-300 underline-offset-4 hover:text-amber-700 hover:decoration-amber-500 dark:text-white dark:decoration-slate-600 dark:hover:text-amber-400"><?= htmlspecialchars($pr['title'], ENT_QUOTES) ?><span class="sr-only"> (opens in a new tab)</span></a><?php endforeach; ?>.
+              </p>
+              <?php endif; ?>
+              <?php if (!empty($s['page'])): ?>
+              <a href="/services/<?= $s['page'] ?>/" class="mt-3 self-start text-sm font-semibold text-stone-900 underline underline-offset-4 hover:text-amber-700 dark:text-white dark:hover:text-amber-400">See prices and details</a>
+              <?php endif; ?>
+              <div class="mt-auto pt-5">
+                <div class="flex flex-wrap items-center gap-x-5 border-t border-stone-200 pt-2 dark:border-slate-800">
+                  <a href="/contact/?service=<?= $s['id'] ?>#contact-form" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-stone-900 hover:text-amber-700 dark:text-white dark:hover:text-amber-400">Ask about this<?php icon('arrow-right', 'h-4 w-4'); ?></a>
+                  <?php whatsapp_link('inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-amber-700 dark:text-stone-400 dark:hover:text-amber-400', $s['title']); ?>
                 </div>
-              </details>
+              </div>
             </li>
             <?php endforeach; ?>
           </ul>
@@ -68,12 +72,17 @@ require __DIR__ . '/../includes/header.php';
       </section>
       <?php endforeach; ?>
     </div>
+  </section>
 
-    <div class="mt-16">
-      <a href="/contact/" class="btn-dark px-7 py-3.5 text-sm">
-        Ask for a quote
-        <?php icon('arrow-right', 'h-4 w-4'); ?>
-      </a>
+  <section class="bg-navy-950">
+    <div class="mx-auto max-w-7xl px-6 py-20 md:py-24">
+      <div class="reveal max-w-3xl">
+        <h2 class="font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">Not sure which service you need? Tell us what you want to get done and we will point you to the right one.</h2>
+        <a href="/contact/" class="btn-primary mt-8 px-8 py-4 text-base">
+          Ask for a quote
+          <?php icon('arrow-right', 'h-5 w-5'); ?>
+        </a>
+      </div>
     </div>
   </section>
 </div>

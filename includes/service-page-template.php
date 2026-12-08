@@ -45,9 +45,13 @@ require __DIR__ . '/header.php';
         </div>
       </div>
       <div class="relative">
+        <?php if (isset($image['width'])): // own image with text in it: show it whole, no crop ?>
+        <img src="<?= htmlspecialchars($image['src'], ENT_QUOTES) ?>" alt="<?= htmlspecialchars($image['alt'], ENT_QUOTES) ?>" class="h-auto w-full" width="<?= $image['width'] ?>" height="<?= $image['height'] ?>" loading="eager">
+        <?php else: ?>
         <div class="relative aspect-[4/3] overflow-hidden">
           <img src="<?= htmlspecialchars($image['src'], ENT_QUOTES) ?>" alt="<?= htmlspecialchars($image['alt'], ENT_QUOTES) ?>" class="h-full w-full object-cover" width="1400" height="1050" loading="eager">
         </div>
+        <?php endif; ?>
       </div>
     </div>
   </section>

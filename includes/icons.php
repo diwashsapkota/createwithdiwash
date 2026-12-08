@@ -41,6 +41,8 @@ function icon_paths(string $name): string
             return '<path d="m15 6-6 6 6 6"/>';
         case 'chevron-down':
             return '<path d="m6 9 6 6 6-6"/>';
+        case 'search':
+            return '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>';
         default:
             return '';
     }
