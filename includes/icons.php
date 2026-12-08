@@ -39,6 +39,8 @@ function icon_paths(string $name): string
             return '<path d="m6 6 12 12"/><path d="M18 6 6 18"/>';
         case 'chevron-left':
             return '<path d="m15 6-6 6 6 6"/>';
+        case 'chevron-down':
+            return '<path d="m6 9 6 6 6-6"/>';
         default:
             return '';
     }
@@ -64,7 +66,7 @@ function service_icon_name(string $slug): string
 
 function icon(string $name, string $classes = 'h-5 w-5', ?int $strokeWidth = null): void
 {
-    $strokeWidth = $strokeWidth ?? (in_array($name, ['check', 'arrow-right', 'arrow-up-right', 'menu', 'close', 'chevron-left'], true) ? 2 : 1.8);
+    $strokeWidth = $strokeWidth ?? (in_array($name, ['check', 'arrow-right', 'arrow-up-right', 'menu', 'close', 'chevron-left', 'chevron-down'], true) ? 2 : 1.8);
     $paths = icon_paths($name);
     echo '<svg class="' . htmlspecialchars($classes, ENT_QUOTES) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . $strokeWidth . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths . '</svg>';
 }

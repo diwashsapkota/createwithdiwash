@@ -10,6 +10,7 @@
  */
 
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/whatsapp.php';
 
 $isHome = $isHome ?? false;
 $canonicalPath = $canonicalPath ?? '/';

@@ -191,15 +191,59 @@ details[open] .menu-icon-close {
   display: inline;
 }
 
-/* --- Contact form submit button label swap during an htmx request --- */
-.sending-label {
+/* --- Services page --- */
+.goal-tab[aria-current="true"] {
+  @apply border-amber-500 text-amber-700 dark:text-amber-400;
+}
+
+/* Goal heading button, created by assets/js/services.js on small screens */
+.goal-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.goal-toggle svg,
+.svc-chevron {
+  flex: none;
+  transition: transform 0.2s;
+}
+
+.goal-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.goal-toggle[aria-expanded="true"] svg,
+details.svc[open] .svc-chevron {
+  transform: rotate(180deg);
+}
+
+.goal-toggle:focus-visible,
+details.svc > summary:focus-visible {
+  outline: 2px solid theme('colors.amber.500');
+  outline-offset: 2px;
+}
+
+details.svc > summary {
+  list-style: none;
+}
+
+details.svc > summary::-webkit-details-marker {
   display: none;
 }
 
-#contact-form.htmx-request .send-label {
-  display: none;
-}
-
-#contact-form.htmx-request .sending-label {
-  display: inline;
+@media (prefers-reduced-motion: reduce) {
+  .goal-toggle svg,
+  .svc-chevron {
+    transition: none;
+  }
 }

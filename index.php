@@ -9,10 +9,10 @@ $servicesJsonLd = [
             '@type' => 'Service',
             'position' => $i + 1,
             'name' => $service['title'],
-            'description' => $service['description'],
+            'description' => $service['line'],
             'provider' => ['@type' => 'Organization', 'name' => 'Create with Diwash'],
         ];
-    }, $services, array_keys($services)),
+    }, all_services($goals), array_keys(all_services($goals))),
 ];
 
 $portfolioJsonLd = [
@@ -30,7 +30,7 @@ $portfolioJsonLd = [
 ];
 
 $pageTitle = '';
-$pageDescription = 'Comprehensive digital marketing, website development, mobile apps, Church CRM, data analytics, system automations, and creative services for churches and faith-based organizations.';
+$pageDescription = 'Websites, church software, marketing, translation, training and data work for churches and faith-based organizations. Pick a goal and ask about any service.';
 $canonicalPath = '/';
 $isHome = true;
 $extraJsonLd = [$servicesJsonLd, $portfolioJsonLd];
@@ -114,10 +114,19 @@ require __DIR__ . '/includes/header.php';
 
 <section id="services" class="mx-auto max-w-7xl px-6 py-20 md:py-28">
   <div class="reveal">
-    <h2 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-stone-900 dark:text-white md:text-5xl">Ten services, grouped the way a church actually buys them</h2>
-    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">Pick a line, or ask us to stitch two of them together. Most churches need a site plus a way to keep members and giving in one place.</p>
+    <h2 class="max-w-3xl font-display text-4xl font-semibold tracking-tight text-stone-900 dark:text-white md:text-5xl">Start with what you want to get done</h2>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400">Pick a goal to see the services under it.</p>
   </div>
-  <?php require __DIR__ . '/includes/service-list.php'; ?>
+  <ul class="mt-16 border-y border-stone-200 dark:border-slate-800">
+    <?php foreach ($goals as $goal): ?>
+    <li class="border-b border-stone-200 last:border-b-0 dark:border-slate-800">
+      <a href="/services/#<?= $goal['id'] ?>" class="group flex min-h-11 flex-col gap-1 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-10">
+        <span class="font-display text-lg text-stone-900 transition-colors group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-400"><?= htmlspecialchars($goal['title'], ENT_QUOTES) ?></span>
+        <span class="max-w-xl text-sm leading-relaxed text-stone-600 dark:text-stone-400 sm:text-right"><?= htmlspecialchars($goal['line'], ENT_QUOTES) ?></span>
+      </a>
+    </li>
+    <?php endforeach; ?>
+  </ul>
 </section>
 
 <section id="portfolio" class="bg-white dark:bg-slate-900/40">
@@ -151,7 +160,7 @@ require __DIR__ . '/includes/header.php';
     <div class="reveal">
       <h2 class="font-display text-3xl font-semibold tracking-tight text-white md:text-4xl">If giving, sermons, and new guests live in three tools, we should talk.</h2>
       <a href="#contact" class="btn-primary mt-8 px-8 py-4 text-base">
-        Email the studio
+        Message the studio
         <?php icon('arrow-right', 'h-5 w-5'); ?>
       </a>
     </div>
@@ -163,6 +172,7 @@ require __DIR__ . '/includes/header.php';
     <div class="reveal">
       <h2 class="font-display text-4xl font-semibold tracking-tight text-stone-900 dark:text-white md:text-5xl">Write with a service time and what is broken</h2>
       <p class="mt-6 text-lg leading-relaxed text-stone-600 dark:text-stone-400">We reply in one or two business days with whether we can help, a rough timeline, and what it would cost.</p>
+      <?php whatsapp_link('btn-outline mt-8 px-7 py-3.5 text-sm'); ?>
     </div>
 
     <div class="reveal" style="transition-delay:120ms">

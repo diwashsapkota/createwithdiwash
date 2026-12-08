@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../data/services.php';
 $pageTitle = 'Contact';
-$pageDescription = 'Tell us about your church and what you need built. First conversation is free.';
+$pageDescription = 'Tell us about your church and what you need. Your message opens in WhatsApp. First conversation is free.';
 $canonicalPath = '/contact/';
 require __DIR__ . '/../includes/header.php';
 ?>
@@ -12,6 +12,7 @@ require __DIR__ . '/../includes/header.php';
       <div class="reveal">
         <h1 class="mt-5 font-display text-4xl font-semibold tracking-tight text-stone-900 dark:text-white md:text-5xl">Church name, city, and what is broken</h1>
         <p class="mt-6 text-lg leading-relaxed text-stone-600 dark:text-stone-400">We reply in one or two business days with whether we can help, a rough timeline, and what it would cost. First conversation is free.</p>
+        <?php whatsapp_link('btn-outline mt-8 px-7 py-3.5 text-sm'); ?>
       </div>
 
       <div class="reveal" style="transition-delay:120ms">

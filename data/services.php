@@ -32,81 +32,101 @@ $images = [
     ],
 ];
 
-$services = [
+$goals = [
     [
-        'slug' => 'digital-marketing',
-        'title' => 'Digital Marketing',
-        'description' => 'Social, search, and campaigns that get Sunday and midweek in front of people who have never sat in the room.',
-        'features' => ['Social Media Marketing', 'Content Strategy', 'SEO Optimization', 'Campaign Management'],
+        'id' => 'reach',
+        'title' => 'Reach people',
+        'line' => 'Marketing, video, websites, apps and design to help people find your church.',
+        'services' => [
+            ['id' => 'digital-marketing', 'title' => 'Digital marketing', 'page' => 'digital-marketing',
+                'line' => 'Social, search and campaigns that put Sunday and midweek in front of people who have never sat in the room.'],
+            ['id' => 'email-marketing', 'title' => 'Email marketing', 'page' => 'email-marketing',
+                'line' => 'Weekly notes, event reminders and giving follow-ups that reach the inbox.'],
+            ['id' => 'video-editing', 'title' => 'Video editing and production', 'page' => 'video-editing',
+                'line' => 'Sermon cuts, event recaps and short clips ready for YouTube and the lobby screen.'],
+            ['id' => 'website-development', 'title' => 'Website development and monthly church website care', 'page' => 'website-development',
+                'line' => 'A church site with sermons, events and giving, and monthly care after it goes live.',
+                'projects' => ['Word and Life Church', 'Spirit of Life Ministries', 'Winback Church']],
+            ['id' => 'web-design', 'title' => 'Web design', 'page' => 'web-design',
+                'line' => 'Layouts for first-time visitors: where to park, when you meet, and how to ask for prayer.',
+                'projects' => ['Word and Life Church', 'Spirit of Life Ministries', 'Winback Church']],
+            ['id' => 'mobile-app-development', 'title' => 'Mobile app development, including Bible study and verse memory apps', 'page' => 'mobile-app-development',
+                'line' => 'A phone app for sermons, events and notes, including Bible study and verse memory apps.'],
+            ['id' => 'graphic-design', 'title' => 'Graphic, brand and print design', 'page' => 'graphic-design',
+                'line' => 'Sunday slides, social posts, print, and a mark that still looks like your church at phone size.'],
+            ['id' => 'it-care', 'title' => 'Email, hosting and IT care',
+                'line' => 'Church email, website hosting and day-to-day IT help.'],
+        ],
     ],
     [
-        'slug' => 'email-marketing',
-        'title' => 'Email Marketing',
-        'description' => 'Weekly notes, event reminders, and giving follow-ups that land in the inbox instead of getting lost in a Facebook post.',
-        'features' => ['Newsletter Design', 'Automated Campaigns', 'Segmentation', 'Analytics & Reporting'],
+        'id' => 'run',
+        'title' => 'Run your church',
+        'line' => 'Church software, reports and automation for the work behind Sunday.',
+        'services' => [
+            ['id' => 'church-crm', 'title' => 'Church CRM and Sunday school management software', 'page' => 'church-crm',
+                'line' => 'Members, attendance, donations and Sunday school in one system instead of a spreadsheet and three inboxes.'],
+            ['id' => 'data-analytics', 'title' => 'Data analytics, data cleaning and NGO reporting', 'page' => 'data-analytics',
+                'line' => 'Attendance, giving and site numbers in one view, with clean data and reports for NGOs.'],
+            ['id' => 'system-automation', 'title' => 'System automation (n8n, Microsoft Power Automate)', 'page' => 'system-automation',
+                'line' => 'Connect giving, email and your member list so a new visitor is not typed in by hand three times.'],
+        ],
     ],
     [
-        'slug' => 'website-development',
-        'title' => 'Website Development',
-        'description' => 'A church site that holds sermons, events, giving, and a way to say you are new, without five plugins fighting each other.',
-        'features' => ['Responsive Design', 'Event Management', 'Donation Integration', 'Member Portals'],
+        'id' => 'publishing',
+        'title' => 'Publish and translate',
+        'line' => 'Books, translation and Nepali learning material.',
+        'services' => [
+            ['id' => 'book-publishing', 'title' => 'Book editing, typesetting and publishing support',
+                'line' => 'Editing, page layout and help getting a book ready to publish.'],
+            ['id' => 'sermons-to-books', 'title' => 'Sermons and podcasts into books',
+                'line' => 'Turn spoken sermons and podcasts into written books.'],
+            ['id' => 'translation', 'title' => 'Translation: health, legal and theology',
+                'line' => 'Translation of health, legal and theology texts.'],
+            ['id' => 'preeti-unicode', 'title' => 'Preeti to Unicode conversion',
+                'line' => 'Convert Nepali text written in the old Preeti font to Unicode.'],
+            ['id' => 'nepali-curriculum', 'title' => 'Sunday school and youth curriculum in Nepali',
+                'line' => 'Sunday school and youth lessons written in Nepali.'],
+            ['id' => 'nepali-audio', 'title' => 'Nepali audiobooks and audio lessons',
+                'line' => 'Books and lessons recorded as audio in Nepali.'],
+            ['id' => 'nepali-guides', 'title' => 'Nepali computing and AI guides',
+                'line' => 'Plain guides to computers and AI, written in Nepali.'],
+        ],
     ],
     [
-        'slug' => 'mobile-app-development',
-        'title' => 'Mobile App Development',
-        'description' => 'A phone app for sermons, events, and push notes when service time or a prayer request actually matters.',
-        'features' => ['iOS & Android Apps', 'Push Notifications', 'Offline Capabilities', 'App Store Optimization'],
+        'id' => 'learn',
+        'title' => 'Learn skills',
+        'line' => 'Classes and coaching in AI, research methods, Python and data.',
+        'services' => [
+            ['id' => 'ai-ml-classes', 'title' => 'Online AI/ML classes in Nepali',
+                'line' => 'AI and machine learning classes taught online in Nepali.'],
+            ['id' => 'ai-training', 'title' => 'AI training for schools, NGOs and church offices',
+                'line' => 'Practical AI training for schools, NGOs and church offices.'],
+            ['id' => 'research-coaching', 'title' => 'Research methods coaching',
+                'line' => 'Coaching on how to do research. Coaching only, no thesis writing.'],
+            ['id' => 'data-courses', 'title' => 'Python, SQL and data courses',
+                'line' => 'Courses in Python, SQL and working with data.'],
+        ],
     ],
     [
-        'slug' => 'data-analytics',
-        'title' => 'Data Analytics',
-        'description' => 'Attendance, giving, and site traffic in one view so you can see what grew and what stalled.',
-        'features' => ['Performance Dashboards', 'Engagement Metrics', 'Growth Tracking', 'Custom Reports'],
-    ],
-    [
-        'slug' => 'church-crm',
-        'title' => 'Church CRM Systems',
-        'description' => 'Members, attendance, donations, and pastoral follow-up in one system instead of a spreadsheet and three inboxes.',
-        'features' => ['Member Management', 'Attendance Tracking', 'Donation Management', 'Event Scheduling'],
-    ],
-    [
-        'slug' => 'graphic-design',
-        'title' => 'Graphic Design',
-        'description' => 'Sunday slides, social posts, print, and a mark that still looks like your church at phone size.',
-        'features' => ['Logo Design', 'Brand Identity', 'Print Design', 'Social Media Graphics'],
-    ],
-    [
-        'slug' => 'web-design',
-        'title' => 'Web Design',
-        'description' => 'Layouts for first-time visitors: where to park, when you meet, and how to ask for prayer without hunting.',
-        'features' => ['UI/UX Design', 'Wireframing', 'Prototyping', 'Design Systems'],
-    ],
-    [
-        'slug' => 'video-editing',
-        'title' => 'Video Editing & Production',
-        'description' => 'Sermon cuts, event recaps, and short clips ready for YouTube and the lobby screen.',
-        'features' => ['Sermon Editing', 'Event Highlights', 'Social Media Videos', 'Motion Graphics'],
-    ],
-    [
-        'slug' => 'system-automation',
-        'title' => 'System Automation',
-        'description' => 'Connect giving, email, and the CRM so a new visitor is not typed in by hand three times.',
-        'features' => ['Workflow Automation', 'API Integrations', 'Data Synchronization', 'Process Optimization'],
-    ],
-];
-
-$serviceGroups = [
-    [
-        'title' => 'Reach people who are not in the room yet',
-        'slugs' => ['digital-marketing', 'email-marketing', 'video-editing'],
-    ],
-    [
-        'title' => 'Give the church a place to live online',
-        'slugs' => ['website-development', 'web-design', 'mobile-app-development', 'graphic-design'],
-    ],
-    [
-        'title' => 'Run members, giving, and follow-up in one system',
-        'slugs' => ['church-crm', 'data-analytics', 'system-automation'],
+        'id' => 'data-ai',
+        'title' => 'Data and AI',
+        'line' => 'Speech data, AI testing, transcription and data work.',
+        'services' => [
+            ['id' => 'speech-data', 'title' => 'Speech data collection and labelling', 'pilot' => true,
+                'line' => 'Collecting and labelling speech recordings.'],
+            ['id' => 'ai-testing', 'title' => 'Testing AI products for Nepali accuracy and safety', 'pilot' => true,
+                'line' => 'Checking how well an AI product handles Nepali, and whether it is safe to use.'],
+            ['id' => 'voice-assistants', 'title' => 'Nepali voice assistants', 'pilot' => true,
+                'line' => 'Voice assistants for Nepali speakers.'],
+            ['id' => 'transcription', 'title' => 'Transcription and subtitles, checked by a person',
+                'line' => 'Transcripts and subtitles, reviewed by a person.'],
+            ['id' => 'clinical-data', 'title' => 'Clinical data management support',
+                'line' => 'Help managing and checking clinical data.'],
+            ['id' => 'subscription-software', 'title' => 'Subscription software for bookings, attendance and members',
+                'line' => 'Subscription software for bookings, attendance and member lists.'],
+            ['id' => 'web-data', 'title' => 'Web data and lead research',
+                'line' => 'Finding and collecting data from the web, and researching leads.'],
+        ],
     ],
 ];
 
@@ -203,13 +223,8 @@ $serviceImages = [
     'system-automation' => ['src' => unsplash('1518770660439-4636190af475', 1400), 'alt' => 'Close-up of an electronic circuit board'],
 ];
 
-/** Look up a service by slug from $services. */
-function find_service(array $services, string $slug): ?array
+/** Every service from every goal, in page order. */
+function all_services(array $goals): array
 {
-    foreach ($services as $service) {
-        if ($service['slug'] === $slug) {
-            return $service;
-        }
-    }
-    return null;
+    return array_merge(...array_column($goals, 'services'));
 }
