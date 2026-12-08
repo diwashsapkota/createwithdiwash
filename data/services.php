@@ -229,7 +229,7 @@ $serviceImages = [
     'data-analytics' => ['src' => unsplash('1551288049-bebda4e38f71', 1400), 'alt' => 'Analytics dashboards with charts on a dark screen'],
     'church-crm' => ['src' => unsplash('1519389950473-47ba0277781c', 1400), 'alt' => 'Team collaborating around a table with laptops'],
     'graphic-design' => ['src' => unsplash('1626785774573-4b799315345d', 1400), 'alt' => 'Designer workspace with creative software shortcut keys'],
-    'web-design' => ['src' => '/assets/images/web-design-church-mockup.webp', 'width' => 1672, 'height' => 941,
+    'web-design' => ['src' => '/assets/images/web-design-mockup.webp', 'width' => 1672, 'height' => 941,
         'alt' => 'The Word and Life Church website shown on a desktop monitor, laptop, tablet and phone, under the heading Beautiful, Modern Church Websites'],
     'video-editing' => ['src' => unsplash('1574717024653-61fd2cf4d44d', 1400), 'alt' => 'Video editing timeline on a computer screen'],
     'system-automation' => ['src' => unsplash('1518770660439-4636190af475', 1400), 'alt' => 'Close-up of an electronic circuit board'],
